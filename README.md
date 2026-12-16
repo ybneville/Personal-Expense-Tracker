@@ -1,75 +1,162 @@
-# React + TypeScript + Vite
+ExpenseFlow – Personal Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ExpenseFlow is a personal finance management web application designed to help users track their income, monitor expenses, and understand their spending habits through a clean and interactive dashboard.
 
-Currently, two official plugins are available:
+The application provides a simple way to record financial transactions, monitor account balances, and visualize financial activity.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Features
 
-## React Compiler
+Dashboard
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- View total account balance.
+- Monitor total income.
+- Track total expenses.
+- View a financial overview through a spending chart.
 
-## Expanding the ESLint configuration
+Transaction Management
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Add new income and expense transactions.
+- Edit existing transactions.
+- Delete transactions.
+- Categorize transactions.
+- View transaction dates and amounts.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Search and Filtering
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Search transactions by name or category.
+- Filter transactions by income or expense.
+- View all transactions in one place.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Data Persistence
 
-```
+- Uses browser Local Storage to preserve transaction records between sessions.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Responsive Design
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Responsive interface for desktop, tablet and mobile devices.
+- Clean and user-friendly dashboard layout.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Technology Stack
 
-```
+Technology| Purpose
+React| User interface development
+TypeScript| Type safety and application logic
+Vite| Development server and build tool
+CSS| Application styling
+Local Storage| Browser-based data persistence
+GitHub| Version control and source code management
+Vercel| Application deployment
+
+Project Structure
+
+personal-expense-tracker/
+│
+├── public/
+│
+├── src/
+│   ├── components/
+│   │   ├── AddTransaction.tsx
+│   │   ├── EditTransaction.tsx
+│   │   ├── Header.tsx
+│   │   ├── Sidebar.tsx
+│   │   ├── SummaryCard.tsx
+│   │   ├── TransactionList.tsx
+│   │   └── spendingchart.tsx
+│   │
+│   ├── pages/
+│   │   └── Dashboard.tsx
+│   │
+│   ├── services/
+│   ├── hooks/
+│   ├── types/
+│   ├── utils/
+│   │
+│   ├── App.tsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.tsx
+│
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+
+Getting Started
+
+Prerequisites
+
+Ensure you have the following installed:
+
+- Node.js
+- npm
+- Git
+
+Installation
+
+1. Clone the repository:
+
+git clone https://github.com/ybneville/personal-expense-tracker.git
+
+2. Navigate into the project directory:
+
+cd personal-expense-tracker
+
+3. Install dependencies:
+
+npm install
+
+4. Start the development server:
+
+npm run dev
+
+5. Open the local URL provided by Vite in your browser.
+
+Building for Production
+
+To create an optimized production build, run:
+
+npm run build
+
+To preview the production build locally:
+
+npm run preview
+
+Deployment
+
+ExpenseFlow is deployed using Vercel, with GitHub integration for source code management and deployment updates.
+
+Production build settings:
+
+- Framework: Vite
+- Build command: "npm run build"
+- Output directory: "dist"
+
+Future Improvements
+
+Planned enhancements include:
+
+- User registration and authentication.
+- Secure login and logout functionality.
+- Supabase database integration.
+- Individual user financial records.
+- Password recovery.
+- Enhanced financial reports and analytics.
+- Monthly budgeting and spending limits.
+
+Project Status
+
+Currently under development.
+
+The core dashboard and transaction management functionality have been implemented. Authentication and cloud-based database integration are planned improvements.
+
+Author
+
+Willy Neville Wanjala
+
+- GitHub: "@ybneville" (https://github.com/ybneville)
+- LinkedIn: "Willy Neville Wanjala" (https://www.linkedin.com/in/willy-neville-1b78a22a4)
+
+---
+
+ExpenseFlow – Take control of your finances, one transaction at a time.
