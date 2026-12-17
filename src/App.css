@@ -1,3 +1,8 @@
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
 * {
   box-sizing: border-box;
 }
@@ -18,10 +23,13 @@ body {
   min-height: 100vh;
 }
 
-/* SIDEBAR */
+/* =========================================
+   SIDEBAR
+========================================= */
 
 .sidebar {
   width: 250px;
+  min-width: 250px;
   min-height: 100vh;
   background: #171c2d;
   color: white;
@@ -66,21 +74,30 @@ body {
   gap: 8px;
 }
 
-.nav-link {
+.sidebar-nav .nav-link {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 13px;
   padding: 13px 14px;
+  border: none;
   border-radius: 9px;
+  background: transparent;
   color: #b6bdd0;
-  text-decoration: none;
+  text-align: left;
+  font: inherit;
   font-size: 14px;
+  cursor: pointer;
   transition: 0.2s;
 }
 
-.nav-link:hover,
-.nav-link.active {
-  background: #6558e8;
+.sidebar-nav .nav-link:hover {
+  background: rgba(99, 102, 241, 0.15);
+  color: white;
+}
+
+.sidebar-nav .nav-link.active {
+  background: #5145e5;
   color: white;
 }
 
@@ -101,7 +118,9 @@ body {
   color: #b6bdd0;
 }
 
-/* MAIN CONTENT */
+/* =========================================
+   MAIN CONTENT
+========================================= */
 
 .main-content {
   flex: 1;
@@ -109,16 +128,9 @@ body {
   min-width: 0;
 }
 
-@media (max-width: 700px) {
-  .sidebar {
-    width: 180px;
-  }
-
-  .main-content {
-    padding: 20px;
-  }
-}
-/* DASHBOARD HEADER */
+/* =========================================
+   DASHBOARD HEADER
+========================================= */
 
 .dashboard-header {
   display: flex;
@@ -197,7 +209,9 @@ body {
   color: #8991a7;
 }
 
-/* SUMMARY CARDS */
+/* =========================================
+   SUMMARY CARDS
+========================================= */
 
 .summary-grid {
   display: grid;
@@ -244,19 +258,28 @@ body {
   color: #202536;
 }
 
-@media (max-width: 900px) {
-  .summary-grid {
-    grid-template-columns: 1fr;
-  }
-}
-/* TRANSACTIONS */
+/* =========================================
+   DASHBOARD CONTENT
+========================================= */
 
+.dashboard {
+  width: 100%;
+}
+
+.dashboard-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.overview-section,
 .transaction-section {
-  background: white;
-  padding: 25px;
-  border: 1px solid #eceef3;
+  background: #ffffff;
+  border: 1px solid #edf0f5;
   border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+  padding: 22px;
 }
 
 .section-header {
@@ -272,6 +295,12 @@ body {
   color: #202536;
 }
 
+.section-header p {
+  color: #8991a7;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
 .section-header button {
   background: #f0efff;
   color: #6558e8;
@@ -282,17 +311,41 @@ body {
   cursor: pointer;
 }
 
+.chart-placeholder {
+  height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  background: #f8f9fc;
+  border-radius: 10px;
+}
+
+.chart-message {
+  text-align: center;
+  color: #596179;
+}
+
+.chart-message p {
+  font-size: 12px;
+  color: #8991a7;
+  margin-top: 8px;
+}
+
+/* =========================================
+   TRANSACTION LIST
+========================================= */
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+}
+
 .transaction-list p {
   color: #8991a7;
   font-size: 14px;
   text-align: center;
   padding: 30px 0;
-}
-/* TRANSACTION ROWS */
-
-.transaction-list {
-  display: flex;
-  flex-direction: column;
 }
 
 .transaction-row {
@@ -331,69 +384,9 @@ body {
   color: #dc5555;
 }
 
-/* DASHBOARD CONTENT */
-
-.dashboard {
-  width: 100%;
-}
-
-.dashboard-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
-  gap: 24px;
-  margin-top: 28px;
-  align-items: start;
-}
-
-.overview-section,
-.transaction-section {
-  background: #ffffff;
-  border: 1px solid #edf0f5;
-  border-radius: 14px;
-  padding: 22px;
-}
-
-.section-header p {
-  color: #8991a7;
-  font-size: 13px;
-  margin-top: 6px;
-}
-
-.chart-placeholder {
-  height: 260px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 20px;
-  background: #f8f9fc;
-  border-radius: 10px;
-}
-
-.chart-message {
-  text-align: center;
-  color: #596179;
-}
-
-.chart-message p {
-  font-size: 12px;
-  color: #8991a7;
-  margin-top: 8px;
-}
-
-@media (max-width: 1000px) {
-  .dashboard-content {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .overview-section,
-  .transaction-section {
-    padding: 16px;
-  }
-}
-
-/* SPENDING CHART */
+/* =========================================
+   SPENDING CHART
+========================================= */
 
 .spending-chart {
   display: flex;
@@ -449,7 +442,9 @@ body {
   color: #8991a7;
 }
 
-/* ADD TRANSACTION FORM */
+/* =========================================
+   ADD TRANSACTION FORM
+========================================= */
 
 .add-transaction-section {
   background: #ffffff;
@@ -521,13 +516,9 @@ body {
   background: #5144bd;
 }
 
-@media (max-width: 600px) {
-  .add-transaction-section form {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* EDIT TRANSACTION FORM */
+/* =========================================
+   EDIT TRANSACTION FORM
+========================================= */
 
 .edit-transaction-section {
   background: #ffffff;
@@ -600,7 +591,9 @@ body {
   color: #596179;
 }
 
-/* TRANSACTION FILTER */
+/* =========================================
+   TRANSACTION FILTER
+========================================= */
 
 .transactions-area {
   width: 100%;
@@ -636,130 +629,9 @@ body {
   box-shadow: 0 0 0 3px rgba(101, 88, 211, 0.1);
 }
 
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
-
-/* TABLETS */
-@media (max-width: 900px) {
-  .sidebar {
-    width: 200px;
-    min-width: 200px;
-  }
-
-  .main-content {
-    padding: 24px;
-  }
-
-  .summary-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .dashboard-content {
-    grid-template-columns: 1fr;
-  }
-
-  .header-actions {
-    gap: 12px;
-  }
-}
-
-/* MOBILE PHONES */
-@media (max-width: 600px) {
-  .app-layout {
-    display: block;
-  }
-
-  .sidebar {
-    display: none;
-  }
-
-  .main-content {
-    width: 100%;
-    padding: 16px;
-  }
-
-  .dashboard-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .header-actions {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-
-  .search-input {
-    width: 100%;
-  }
-
-  .user-profile {
-    margin-left: auto;
-  }
-
-  .summary-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .dashboard-content {
-    grid-template-columns: 1fr;
-  }
-
-  .transaction-row {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .transaction-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .transaction-filter {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-  }
-
-  .add-transaction-section,
-  .edit-transaction-section {
-    max-width: 100%;
-    padding: 18px;
-  }
-
-  .add-transaction-section form,
-  .edit-transaction-section form {
-    grid-template-columns: 1fr;
-  }
-
-  .edit-form-actions {
-    grid-column: 1;
-  }
-}
-
-/* Sidebar navigation buttons */
-
-.sidebar-nav .nav-link {
-  width: 100%;
-  border: none;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  font: inherit;
-  cursor: pointer;
-}
-
-.sidebar-nav .nav-link.active {
-  background: #5145e5;
-  color: white;
-}
-
-.sidebar-nav .nav-link:hover {
-  background: rgba(99, 102, 241, 0.15);
-}
-
-/* Placeholder pages */
+/* =========================================
+   PLACEHOLDER PAGES
+========================================= */
 
 .page-placeholder {
   padding: 40px;
@@ -775,7 +647,9 @@ body {
   color: #777;
 }
 
-/* Transactions Page */
+/* =========================================
+   TRANSACTIONS PAGE
+========================================= */
 
 .transactions-page {
   padding-bottom: 40px;
@@ -797,65 +671,6 @@ body {
 .page-heading p {
   color: #777;
 }
-
-.transaction-summary {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  padding: 0 30px 25px;
-}
-
-.transaction-summary-card {
-  background: white;
-  border-radius: 12px;
-  padding: 22px;
-  border: 1px solid #e5e7eb;
-}
-
-.transaction-summary-card p {
-  color: #777;
-  margin-bottom: 12px;
-}
-
-.transaction-summary-card h2 {
-  font-size: 23px;
-}
-
-.transaction-history {
-  background: white;
-  border-radius: 12px;
-  padding: 25px;
-  margin: 0 30px;
-}
-
-.transaction-history .section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.transaction-history .section-header p {
-  color: #777;
-  margin-top: 6px;
-}
-
-@media (max-width: 768px) {
-  .transaction-summary {
-    grid-template-columns: 1fr;
-  }
-
-  .page-heading {
-    padding: 20px;
-  }
-
-  .transaction-history {
-    margin: 0 15px;
-  }
-}
-
-/* TRANSACTIONS SUMMARY */
 
 .transaction-summary {
   display: grid;
@@ -899,21 +714,24 @@ body {
   color: #1e293b;
 }
 
-/* MOBILE RESPONSIVENESS */
+.transaction-history {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 0 30px;
+}
 
-@media (max-width: 768px) {
-  .transaction-summary {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
+.transaction-history .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
 
-  .transaction-summary-card {
-    padding: 20px;
-  }
-
-  .transaction-summary-card h2 {
-    font-size: 24px;
-  }
+.transaction-history .section-header p {
+  color: #777;
+  margin-top: 6px;
 }
 
 /* =========================================
@@ -1196,42 +1014,6 @@ body {
 }
 
 /* =========================================
-   CATEGORIES RESPONSIVENESS
-========================================= */
-
-@media (max-width: 900px) {
-  .category-content {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 650px) {
-  .category-stats {
-    grid-template-columns: 1fr;
-  }
-
-  .categories-heading {
-    align-items: flex-start;
-  }
-
-  .category-list-heading {
-    flex-direction: column;
-  }
-
-  .category-list-heading select {
-    width: 100%;
-  }
-
-  .category-item {
-    flex-wrap: wrap;
-  }
-
-  .category-actions {
-    margin-left: 54px;
-  }
-}
-
-/* =========================================
    REPORTS PAGE
 ========================================= */
 
@@ -1505,48 +1287,6 @@ body {
   text-align: right;
 }
 
-@media (max-width: 1000px) {
-  .reports-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .reports-main-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .reports-heading {
-    align-items: flex-start;
-  }
-
-  .reports-heading h1 {
-    font-size: 24px;
-  }
-
-  .reports-summary {
-    grid-template-columns: 1fr;
-    gap: 13px;
-  }
-
-  .report-card,
-  .report-panel {
-    padding: 18px;
-  }
-
-  .reports-filter {
-    justify-content: space-between;
-  }
-
-  .reports-filter select {
-    max-width: 60%;
-  }
-
-  .monthly-chart {
-    gap: 5px;
-  }
-}
-
 /* =========================================
    SETTINGS PAGE
 ========================================= */
@@ -1701,7 +1441,287 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* =========================================
+   MOBILE SIDEBAR NAVIGATION
+========================================= */
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1000px) {
+  .dashboard-content {
+    grid-template-columns: 1fr;
+  }
+
+  .reports-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reports-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-content {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    width: 200px;
+    min-width: 200px;
+  }
+
+  .main-content {
+    padding: 24px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   SMALL TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+  .transaction-summary {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .transaction-summary-card {
+    padding: 20px;
+  }
+
+  .transaction-summary-card h2 {
+    font-size: 24px;
+  }
+
+  .page-heading {
+    padding: 20px;
+  }
+
+  .transaction-history {
+    margin: 0 15px;
+  }
+
+  /* Mobile sidebar toggle */
+
+  .mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 9px;
+    background: #1e293b;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 1100;
+  }
+
+  /* Sidebar remains rendered and slides off-screen */
+
+  .sidebar {
+    display: flex !important;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    min-width: 0;
+    max-width: 80vw;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 28px 18px;
+    background: #171c2d;
+    color: white;
+    z-index: 1050;
+    visibility: visible;
+    transform: translateX(-105%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Dark background behind open sidebar */
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 1040;
+  }
+
+  /* Main content fills mobile screen */
+
+  .app-layout {
+    display: block;
+  }
+
+  .main-content {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    padding: 75px 16px 20px;
+    box-sizing: border-box;
+  }
+}
+
+/* =========================================
+   MOBILE PHONES
+========================================= */
+
 @media (max-width: 600px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .user-profile {
+    margin-left: auto;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dashboard-content {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-section,
+  .transaction-section {
+    padding: 16px;
+  }
+
+  .transaction-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .transaction-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .transaction-filter {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .add-transaction-section,
+  .edit-transaction-section {
+    max-width: 100%;
+    padding: 18px;
+  }
+
+  .add-transaction-section form,
+  .edit-transaction-section form {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-form-actions {
+    grid-column: 1;
+  }
+
+  .category-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .categories-heading {
+    align-items: flex-start;
+  }
+
+  .category-list-heading {
+    flex-direction: column;
+  }
+
+  .category-list-heading select {
+    width: 100%;
+  }
+
+  .category-item {
+    flex-wrap: wrap;
+  }
+
+  .category-actions {
+    margin-left: 54px;
+  }
+
+  .reports-heading {
+    align-items: flex-start;
+  }
+
+  .reports-heading h1 {
+    font-size: 24px;
+  }
+
+  .reports-summary {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .report-card,
+  .report-panel {
+    padding: 18px;
+  }
+
+  .reports-filter {
+    justify-content: space-between;
+  }
+
+  .reports-filter select {
+    max-width: 60%;
+  }
+
+  .monthly-chart {
+    gap: 5px;
+  }
+
+  .add-transaction-section form,
+  .edit-transaction-section form {
+    grid-template-columns: 1fr;
+  }
+
   .settings-heading h1 {
     font-size: 24px;
   }
@@ -1718,5 +1738,30 @@ body {
 
   .account-detail-row strong {
     text-align: left;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+  .main-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .sidebar {
+    width: 250px;
+  }
+
+  .page-heading h1,
+  .categories-heading h1,
+  .reports-heading h1 {
+    font-size: 23px;
+  }
+
+  .transaction-summary-card h2 {
+    font-size: 21px;
   }
 }

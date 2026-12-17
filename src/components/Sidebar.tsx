@@ -1,4 +1,6 @@
 
+import { useState } from "react";
+
 type Page =
   | "Dashboard"
   | "Transactions"
@@ -12,6 +14,8 @@ type SidebarProps = {
 };
 
 function Sidebar({ activePage, onNavigate }: SidebarProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   const menuItems: { name: Page; icon: string }[] = [
     { name: "Dashboard", icon: "◈" },
     { name: "Transactions", icon: "⇄" },
@@ -20,36 +24,61 @@ function Sidebar({ activePage, onNavigate }: SidebarProps) {
     { name: "Settings", icon: "⚙" },
   ];
 
+  function handleNavigation(page: Page) {
+    onNavigate(page);
+    setMobileOpen(false);
+  }
+
   return (
-    <aside className="sidebar">
-      <div className="sidebar-brand">
-        <div className="brand-icon">E</div>
-        <h2>ExpenseFlow</h2>
-      </div>
+    <>
+      <button
+        type="button"
+        className="mobile-menu-toggle"
+        onClick={() => setMobileOpen(!mobileOpen)}
+        aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+      >
+        {mobileOpen ? "✕" : "☰"}
+      </button>
 
-      <p className="menu-label">MENU</p>
+      {mobileOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
 
-      <nav className="sidebar-nav">
-        {menuItems.map((item) => (
-          <button
-            key={item.name}
-            type="button"
-            className={`nav-link ${
-              activePage === item.name ? "active" : ""
-            }`}
-            onClick={() => onNavigate(item.name)}
-          >
-            <span>{item.icon}</span>
-            {item.name}
-          </button>
-        ))}
-      </nav>
+      <aside
+        className={`sidebar ${mobileOpen ? "mobile-open" : ""}`}
+      >
+        <div className="sidebar-brand">
+          <div className="brand-icon">E</div>
+          <h2>ExpenseFlow</h2>
+        </div>
 
-      <div className="sidebar-footer">
-        <p>PERSONAL FINANCE</p>
-        <span>Manage your money better.</span>
-      </div>
-    </aside>
+        <p className="menu-label">MENU</p>
+
+        <nav className="sidebar-nav">
+          {menuItems.map((item) => (
+            <button
+              key={item.name}
+              type="button"
+              className={`nav-link ${
+                activePage === item.name ? "active" : ""
+              }`}
+              onClick={() => handleNavigation(item.name)}
+            >
+              <span>{item.icon}</span>
+              {item.name}
+            </button>
+          ))}
+        </nav>
+
+        <div className="sidebar-footer">
+          <p>PERSONAL FINANCE</p>
+          <span>Manage your money better.</span>
+        </div>
+      </aside>
+    </>
   );
 }
 
