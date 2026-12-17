@@ -10,89 +10,102 @@ import SpendingChart from "../components/spendingchart";
 import AddTransaction from "../components/AddTransaction";
 import EditTransaction from "../components/EditTransaction";
 
-function Dashboard() {
-  // Load transactions from local storage
-  const [transactions, setTransactions] = useState<Transaction[]>(() => {
-    const savedTransactions = localStorage.getItem(
-      "expenseflow-transactions"
-    );
+import {
+  getTransactions,
+  addTransaction,
+  updateTransaction,
+  deleteTransaction,
+  type DatabaseTransaction,
+} from "../services/transactionService";
 
-    if (savedTransactions) {
-      try {
-        return JSON.parse(savedTransactions) as Transaction[];
-      } catch {
-        console.error("Could not load saved transactions.");
-      }
-    }
+// Convert Supabase records into application transactions.
+function formatTransaction(
+  transaction: DatabaseTransaction
+): Transaction {
+  return {
+    id: transaction.id,
+    name: transaction.title,
+    category: transaction.category ?? "",
+    date: new Date(
+      `${transaction.transaction_date}T00:00:00`
+    ).toLocaleDateString("en-KE"),
+    amount: Number(transaction.amount),
+    type: transaction.type,
+  };
+}
+
+// Extract useful error information.
+function getErrorMessage(error: unknown): string {
+  if (error && typeof error === "object") {
+    const details = error as {
+      message?: string;
+      details?: string;
+      hint?: string;
+      code?: string;
+    };
 
     return [
-      {
-        id: 1,
-        name: "Monthly Salary",
-        category: "Income",
-        date: "15 Dec 2026",
-        amount: 45000,
-        type: "income",
-      },
-      {
-        id: 2,
-        name: "House Rent",
-        category: "Housing",
-        date: "14 Dec 2026",
-        amount: 12000,
-        type: "expense",
-      },
-      {
-        id: 3,
-        name: "Groceries",
-        category: "Food",
-        date: "13 Dec 2026",
-        amount: 2500,
-        type: "expense",
-      },
-      {
-        id: 4,
-        name: "Transport",
-        category: "Travel",
-        date: "12 Dec 2026",
-        amount: 1200,
-        type: "expense",
-      },
-    ];
-  });
+      details.message,
+      details.details,
+      details.hint,
+      details.code ? `Error code: ${details.code}` : "",
+    ]
+      .filter(Boolean)
+      .join(" | ");
+  }
 
-  // Track the transaction being edited
+  return String(error);
+}
+
+function Dashboard() {
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+
   const [editingTransaction, setEditingTransaction] =
     useState<Transaction | null>(null);
 
-  // Search state
   const [searchTerm, setSearchTerm] = useState("");
-
-  // Filter state
   const [transactionFilter, setTransactionFilter] = useState("all");
 
-  // Save transactions whenever they change
-  useEffect(() => {
-    localStorage.setItem(
-      "expenseflow-transactions",
-      JSON.stringify(transactions)
-    );
-  }, [transactions]);
+  const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
-  // Calculate total income
+  // Load transactions from Supabase.
+  async function loadTransactions() {
+    try {
+      setLoading(true);
+      setErrorMessage("");
+
+      const data = await getTransactions();
+
+      setTransactions(data.map(formatTransaction));
+    } catch (error) {
+      console.error("FULL TRANSACTION LOADING ERROR:", error);
+
+      setErrorMessage(
+        `Could not load transactions: ${getErrorMessage(error)}`
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadTransactions();
+  }, []);
+
+  // Calculate financial summaries.
   const totalIncome = transactions
     .filter((transaction) => transaction.type === "income")
     .reduce((total, transaction) => total + transaction.amount, 0);
 
-  // Calculate total expenses
   const totalExpenses = transactions
     .filter((transaction) => transaction.type === "expense")
     .reduce((total, transaction) => total + transaction.amount, 0);
 
-  // Calculate total balance
   const totalBalance = totalIncome - totalExpenses;
 
-  // Search and filter transactions
+  // Search and filter transactions.
   const filteredTransactions = transactions.filter((transaction) => {
     const search = searchTerm.toLowerCase().trim();
 
@@ -107,51 +120,106 @@ function Dashboard() {
     return matchesSearch && matchesFilter;
   });
 
-  // Add a new transaction
-  function handleAddTransaction(
+  // Add a transaction.
+  async function handleAddTransaction(
     newTransaction: Omit<Transaction, "id">
-  ) {
-    const transaction: Transaction = {
-      ...newTransaction,
-      id: Date.now(),
-    };
+  ): Promise<void> {
+    try {
+      setErrorMessage("");
+      setSuccessMessage("");
 
-    setTransactions((current) => [
-      transaction,
-      ...current,
-    ]);
-  }
+      const savedTransaction = await addTransaction({
+        title: newTransaction.name,
+        amount: newTransaction.amount,
+        type: newTransaction.type,
+        category: newTransaction.category,
+        transaction_date: new Date().toISOString().slice(0, 10),
+      });
 
-  // Delete a transaction
-  function handleDeleteTransaction(id: number) {
-    setTransactions((current) =>
-      current.filter((transaction) => transaction.id !== id)
-    );
+      setTransactions((current) => [
+        formatTransaction(savedTransaction),
+        ...current,
+      ]);
 
-    if (editingTransaction?.id === id) {
-      setEditingTransaction(null);
+      setSuccessMessage("Transaction added successfully!");
+    } catch (error) {
+      console.error("FULL SUPABASE INSERT ERROR:", error);
+
+      setErrorMessage(
+        `Could not save transaction: ${getErrorMessage(error)}`
+      );
+
+      throw error;
     }
   }
 
-  // Open the edit form
+  // Delete a transaction.
+  async function handleDeleteTransaction(id: string) {
+    try {
+      setErrorMessage("");
+      setSuccessMessage("");
+
+      await deleteTransaction(id);
+
+      setTransactions((current) =>
+        current.filter((transaction) => transaction.id !== id)
+      );
+
+      if (editingTransaction?.id === id) {
+        setEditingTransaction(null);
+      }
+
+      setSuccessMessage("Transaction deleted successfully!");
+    } catch (error) {
+      console.error("FULL SUPABASE DELETE ERROR:", error);
+
+      setErrorMessage(
+        `Could not delete transaction: ${getErrorMessage(error)}`
+      );
+    }
+  }
+
+  // Open edit form.
   function handleEditTransaction(transaction: Transaction) {
     setEditingTransaction({ ...transaction });
   }
 
-  // Save edited transaction
-  function handleSaveEdit(updatedTransaction: Transaction) {
-    setTransactions((current) =>
-      current.map((transaction) =>
-        transaction.id === updatedTransaction.id
-          ? updatedTransaction
-          : transaction
-      )
-    );
+  // Save edited transaction.
+  async function handleSaveEdit(updatedTransaction: Transaction) {
+    try {
+      setErrorMessage("");
+      setSuccessMessage("");
 
-    setEditingTransaction(null);
+      const savedTransaction = await updateTransaction(
+        updatedTransaction.id,
+        {
+          title: updatedTransaction.name,
+          amount: updatedTransaction.amount,
+          type: updatedTransaction.type,
+          category: updatedTransaction.category,
+        }
+      );
+
+      setTransactions((current) =>
+        current.map((transaction) =>
+          transaction.id === updatedTransaction.id
+            ? formatTransaction(savedTransaction)
+            : transaction
+        )
+      );
+
+      setEditingTransaction(null);
+
+      setSuccessMessage("Transaction updated successfully!");
+    } catch (error) {
+      console.error("FULL SUPABASE UPDATE ERROR:", error);
+
+      setErrorMessage(
+        `Could not update transaction: ${getErrorMessage(error)}`
+      );
+    }
   }
 
-  // Cancel editing
   function handleCancelEdit() {
     setEditingTransaction(null);
   }
@@ -159,14 +227,27 @@ function Dashboard() {
   return (
     <div className="dashboard">
 
-      {/* HEADER */}
       <Header
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
       />
 
-      {/* FINANCIAL SUMMARY */}
+      {/* Notifications */}
+      {errorMessage && (
+        <div className="error-message" role="alert">
+          <strong>Error:</strong> {errorMessage}
+        </div>
+      )}
+
+      {successMessage && (
+        <div className="success-message" role="status">
+          {successMessage}
+        </div>
+      )}
+
+      {/* Financial Summary */}
       <section className="summary-grid">
+
         <SummaryCard
           title="Total Balance"
           amount={`KSh ${totalBalance.toLocaleString("en-KE")}`}
@@ -184,34 +265,31 @@ function Dashboard() {
           amount={`KSh ${totalExpenses.toLocaleString("en-KE")}`}
           icon="↘"
         />
+
       </section>
 
-      {/* DASHBOARD CONTENT */}
+      {/* Dashboard Content */}
       <section className="dashboard-content">
 
-        {/* FINANCIAL OVERVIEW */}
+        {/* Financial Overview */}
         <div className="overview-section">
+
           <div className="section-header">
             <div>
               <h2>Financial Overview</h2>
               <p>Your financial activity at a glance.</p>
             </div>
-
-            <select defaultValue="This Month">
-              <option>This Month</option>
-              <option>Last Month</option>
-              <option>Last 3 Months</option>
-            </select>
           </div>
 
           <SpendingChart transactions={transactions} />
+
         </div>
 
-        {/* TRANSACTION SECTION */}
+        {/* Transactions */}
         <div className="transactions-area">
 
-          {/* TRANSACTION FILTER */}
           <div className="transaction-filter">
+
             <label htmlFor="transaction-filter">
               Filter transactions:
             </label>
@@ -227,19 +305,36 @@ function Dashboard() {
               <option value="income">Income Only</option>
               <option value="expense">Expenses Only</option>
             </select>
+
           </div>
 
-          {/* TRANSACTION LIST */}
-          <TransactionList
-            transactions={filteredTransactions}
-            onDeleteTransaction={handleDeleteTransaction}
-            onEditTransaction={handleEditTransaction}
-          />
+          {loading ? (
+            <p>Loading your transactions...</p>
+          ) : (
+            <TransactionList
+              transactions={filteredTransactions}
+              onDeleteTransaction={handleDeleteTransaction}
+              onEditTransaction={handleEditTransaction}
+            />
+          )}
+
+          {!loading && filteredTransactions.length === 0 && (
+            <p>No matching transactions found.</p>
+          )}
+
+          <button
+            type="button"
+            onClick={loadTransactions}
+            disabled={loading}
+          >
+            {loading ? "Refreshing..." : "Refresh Transactions"}
+          </button>
 
         </div>
+
       </section>
 
-      {/* EDIT TRANSACTION FORM */}
+      {/* Edit Transaction */}
       {editingTransaction && (
         <EditTransaction
           key={editingTransaction.id}
@@ -249,7 +344,7 @@ function Dashboard() {
         />
       )}
 
-      {/* ADD TRANSACTION FORM */}
+      {/* Add Transaction */}
       <AddTransaction
         onAddTransaction={handleAddTransaction}
       />

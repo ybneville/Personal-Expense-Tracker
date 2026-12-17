@@ -1,6 +1,6 @@
 
 export type Transaction = {
-    id: number;
+    id: string;
     name: string;
     category: string;
     date: string;
@@ -10,7 +10,7 @@ export type Transaction = {
   
   type TransactionListProps = {
     transactions: Transaction[];
-    onDeleteTransaction: (id: number) => void;
+    onDeleteTransaction: (id: string) => void;
     onEditTransaction: (transaction: Transaction) => void;
   };
   
@@ -37,9 +37,7 @@ export type Transaction = {
               </div>
   
               <div className="transaction-actions">
-                <span
-                  className={`transaction-amount ${transaction.type}`}
-                >
+                <span className={`transaction-amount ${transaction.type}`}>
                   {transaction.type === "income" ? "+" : "-"} KSh{" "}
                   {transaction.amount.toLocaleString("en-KE")}
                 </span>
